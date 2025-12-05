@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>StreamArena - The Netflix of Esports</title>
+    <meta
+      name="description"
+      content="Watch live esports tournaments, follow your favorite teams, and stay updated with the latest gaming news and highlights."
+    />
+
+    <!-- Google Fonts (Inter & Orbitron) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind directives and custom CSS from globals.css -->
+    <style>
+      @tailwind base;
+      @tailwind components;
+      @tailwind utilities;
+
+      @layer base {
+        :root {
+          --background: 0 0% 4%;
+          --foreground: 0 0% 98%;
+          --card: 0 0% 7%;
+          --card-foreground: 0 0% 98%;
+          --popover: 0 0% 4%;
+          --popover-foreground: 0 0% 98%;
+          --primary: 190 100% 42%;
+          --primary-foreground: 0 0% 9%;
+          --secondary: 0 0% 10%;
+          --secondary-foreground: 0 0% 98%;
+          --muted: 0 0% 10%;
+          --muted-foreground: 0 0% 64%;
+          --accent: 280 100% 60%;
+          --accent-foreground: 0 0% 98%;
+          --destructive: 0 62.8% 30.6%;
+          --destructive-foreground: 0 0% 98%;
+          --border: 0 0% 15%;
+          --input: 0 0% 15%;
+          --ring: 190 100% 42%;
+          --radius: 0.75rem;
+
+          /* Custom gaming colors */
+          --neon-green: 120 100% 50%;
+          --neon-pink: 330 100% 60%;
+          --electric-blue: 190 100% 42%;
+          --cyber-purple: 280 100% 60%;
+          --gaming-orange: 25 100% 50%;
+        }
+
+        .dark {
+          --background: 240 10% 3.9%;
+          --foreground: 0 0% 98%;
+          --card: 240 10% 3.9%;
+          --card-foreground: 0 0% 98%;
+          --popover: 240 10% 3.9%;
+          --popover-foreground: 0 0% 98%;
+          --primary: 0 0% 98%;
+          --primary-foreground: 240 5.9% 10%;
+          --secondary: 240 3.7% 15.9%;
+          --secondary-foreground: 0 0% 98%;
+          --muted: 240 3.7% 15.9%;
+          --muted-foreground: 240 5% 64.9%;
+          --accent: 240 3.7% 15.9%;
+          --accent-foreground: 0 0% 98%;
+          --destructive: 0 62.8% 30.6%;
+          --destructive-foreground: 0 0% 98%;
+          --border: 240 3.7% 15.9%;
+          --input: 240 3.7% 15.9%;
+          --ring: 240 4.9% 83.9%;
+          --chart-1: 220 70% 50%;
+          --chart-2: 160 60% 45%;
+          --chart-3: 30 80% 55%;
+          --chart-4: 280 65% 60%;
+          --chart-5: 340 75% 55%;
+        }
+      }
+
+      @layer base {
+        * {
+          @apply border-border;
+        }
+
+        body {
+          @apply bg-background text-foreground font-sans;
+          font-family: 'Inter', sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+
+      @layer components {
+        /* Gaming typography */
+        .font-gaming {
+          font-family: 'Orbitron', monospace;
+        }
+
+        /* Neon effects */
+        .neon-glow {
+          box-shadow:
+            0 0 10px hsl(var(--primary)),
+            0 0 20px hsl(var(--primary)),
+            0 0 30px hsl(var(--primary));
+        }
+
+        .neon-text {
+          text-shadow:
+            0 0 10px hsl(var(--primary)),
+            0 0 20px hsl(var(--primary));
+        }
+
+        /* Gradient backgrounds */
+        .bg-gaming-gradient {
+          background: linear-gradient(
+            135deg,
+            hsl(var(--background)) 0%,
+            hsl(var(--secondary)) 50%,
+            hsl(var(--card)) 100%
+          );
+        }
+
+        .bg-hero-gradient {
+          background: linear-gradient(
+            135deg,
+            rgba(0, 212, 255, 0.1) 0%,
+            rgba(153, 51, 255, 0.1) 50%,
+            rgba(0, 0, 0, 0.8) 100%
+          );
+        }
+
+        /* Card hover effects */
+        .card-hover {
+          @apply transition-all duration-300 ease-in-out;
+        }
+
+        .card-hover:hover {
+          @apply transform scale-105 shadow-2xl;
+          box-shadow:
+            0 20px 40px rgba(0, 212, 255, 0.2),
+            0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        /* Live indicator animation */
+        .live-pulse {
+          animation: live-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes live-pulse {
+          0%,
+          100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.8;
+          }
+        }
+
+        /* Streaming overlay effects */
+        .stream-overlay {
+          background: linear-gradient(
+            45deg,
+            transparent 30%,
+            rgba(0, 212, 255, 0.1) 50%,
+            transparent 70%
+          );
+          background-size: 200% 200%;
+          animation: stream-shine 3s ease-in-out infinite;
+        }
+
+        @keyframes stream-shine {
+          0% {
+            background-position: -200% -200%;
+          }
+          50% {
+            background-position: 200% 200%;
+          }
+          100% {
+            background-position: -200% -200%;
+          }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+          width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+          @apply bg-background;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          @apply bg-primary/20 rounded-full;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+          @apply bg-primary/40;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="antialiased font-sans">
+    <!-- ROOT LAYOUT WRAPPER -->
+    <div class="min-h-screen bg-background">
+      <!-- HEADER COMPONENT -->
+      <header>
+        <!--
+          Здесь пойдёт содержимое <Header />.
+          Например:
+          <nav class="bg-card p-4">
+            <ul class="flex space-x-6">
+              <li><a href="#" class="text-foreground hover:text-primary">Home</a></li>
+              <li><a href="#" class="text-foreground hover:text-primary">Live</a></li>
+              <li><a href="#" class="text-foreground hover:text-primary">Teams</a></li>
+              <li><a href="#" class="text-foreground hover:text-primary">Tournaments</a></li>
+              <li><a href="#" class="text-foreground hover:text-primary">News</a></li>
+            </ul>
+          </nav>
+        -->
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main>
+        <!-- HERO SECTION -->
+        <section class="bg-hero-gradient text-center py-20">
+          <!--
+            Здесь пойдёт содержимое <HeroSection />.
+            Например:
+            <h1 class="text-5xl font-gaming neon-text mb-4">Welcome to StreamArena</h1>
+            <p class="text-lg">The Netflix of Esports: Watch live tournaments, follow top teams, never miss a moment.</p>
+            <button class="mt-6 px-8 py-3 bg-primary rounded-lg neon-glow font-semibold">
+              Get Started
+            </button>
+          -->
+        </section>
+
+        <!-- LIVE STREAMS -->
+        <section class="py-16 px-4">
+          <!--
+            Здесь пойдёт содержимое <LiveStreams />.
+            Например:
+            <h2 class="text-3xl font-gaming mb-6">Live Now</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="card-hover bg-card p-4 rounded-lg">
+                <img src="streamer1-thumbnail.jpg" alt="Streamer 1" class="w-full rounded-md mb-2" />
+                <h3 class="text-xl font-semibold">Streamer 1</h3>
+                <p class="text-sm text-muted-foreground">Playing Game A</p>
+              </div>
+              <!-- Повторяющиеся карточки стримеров -->
+            </div>
+          -->
+        </section>
+
+        <!-- TEAMS SHOWCASE -->
+        <section class="py-16 px-4 bg-secondary">
+          <!--
+            Здесь пойдёт содержимое <TeamsShowcase />.
+            Например:
+            <h2 class="text-3xl font-gaming mb-6 text-foreground">Top Teams</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="bg-card p-4 rounded-lg text-center card-hover">
+                <img src="team1-logo.png" alt="Team 1" class="mx-auto w-20 h-20 mb-2" />
+                <h3 class="text-lg font-medium">Team 1</h3>
+                <p class="text-sm text-muted-foreground">🏆 5 championships</p>
+              </div>
+              <!-- Повторяющиеся карточки команд -->
+            </div>
+          -->
+        </section>
+
+        <!-- UPCOMING TOURNAMENTS -->
+        <section class="py-16 px-4">
+          <!--
+            Здесь пойдёт содержимое <UpcomingTournaments />.
+            Например:
+            <h2 class="text-3xl font-gaming mb-6">Upcoming Tournaments</h2>
+            <ul class="space-y-4">
+              <li class="bg-card p-4 rounded-lg flex justify-between items-center card-hover">
+                <div>
+                  <h3 class="text-xl font-semibold">Tournament A</h3>
+                  <p class="text-sm text-muted-foreground">June 15, 2025</p>
+                </div>
+                <button class="px-4 py-2 bg-accent rounded-lg neon-glow text-sm">View Details</button>
+              </li>
+              <!-- Повторяющиеся турниры -->
+            </ul>
+          -->
+        </section>
+
+        <!-- NEWS HIGHLIGHTS -->
+        <section class="py-16 px-4 bg-secondary">
+          <!--
+            Здесь пойдёт содержимое <NewsHighlights />.
+            Например:
+            <h2 class="text-3xl font-gaming mb-6 text-foreground">Latest News</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <article class="bg-card p-4 rounded-lg card-hover">
+                <h3 class="text-xl font-semibold neon-text mb-2">Esports League Announces New Season</h3>
+                <p class="text-sm text-muted-foreground">
+                  The 2025 season is set to begin on July 1. Top teams will compete for the championship prize.
+                </p>
+                <a href="#" class="mt-2 inline-block text-primary hover:underline text-sm">Read more →</a>
+              </article>
+              <!-- Повторяющиеся новости -->
+            </div>
+          -->
+        </section>
+      </main>
+
+      <!-- FOOTER COMPONENT -->
+      <footer class="bg-card py-8 px-4">
+        <!--
+          Здесь пойдёт содержимое <Footer />.
+          Например:
+          <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+              <h4 class="text-lg font-gaming">StreamArena</h4>
+              <p class="text-sm text-muted-foreground">© 2025 StreamArena. All rights reserved.</p>
+            </div>
+            <nav>
+              <ul class="flex space-x-4">
+                <li><a href="#" class="text-foreground hover:text-primary text-sm">Privacy Policy</a></li>
+                <li><a href="#" class="text-foreground hover:text-primary text-sm">Terms of Service</a></li>
+                <li><a href="#" class="text-foreground hover:text-primary text-sm">Contact Us</a></li>
+              </ul>
+            </nav>
+          </div>
+        -->
+      </footer>
+    </div>
+  </body>
+</html>
