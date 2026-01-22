@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monlive</title>
+  <meta name="description" content="Watch live esports tournaments, follow your favorite teams, and stay updated with the latest gaming news and highlights.">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav container">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">Monlive</span>
+      </div>
+      
+      <aside class="sidebar desktop-only">
+  <nav class="sidebar-nav">
+    <a href="#live" class="sidebar-link active">
+      <span class="icon">▶</span> Live <span class="badge">12</span>
+    </a>
+    <a href="#teams" class="sidebar-link">
+      <span class="icon">👥</span> Teams
+    </a>
+    <a href="#tournaments" class="sidebar-link">
+      <span class="icon">🏆</span> Tournaments
+    </a>
+    <a href="#news" class="sidebar-link">
+      <span class="icon">📰</span> News
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="#settings" class="sidebar-link">
+      <span class="icon">⚙️</span> Settings
+    </a>
+  </div>
+</aside>
+
+<main class="main-content">
+  <header class="header">
+    <nav class="nav container">
+      <div class="mobile-only logo">
+        <div class="logo-icon">⚡</div>
+      </div>
+      
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search">🔍</button>
+        <button class="icon-btn" aria-label="Notifications">
+          🔔 <span class="notification-dot"></span>
+        </button>
+        <div class="user-profile">
+          <div class="avatar">U</div>
+          <div class="user-info desktop-only">
+            <div class="user-name">GamerPro</div>
+            <div class="user-level">Level 42</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  </main>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-header">
+        <div class="avatar">U</div>
+        <div class="user-info">
+          <div class="user-name">GamerPro</div>
+          <div class="user-level">Level 42 • Pro Player</div>
+        </div>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="#live" class="mobile-link">▶ Live <span class="badge">12</span></a>
+        <a href="#teams" class="mobile-link">👥 Teams</a>
+        <a href="#tournaments" class="mobile-link">🏆 Tournaments</a>
+        <a href="#news" class="mobile-link">📰 News</a>
+        <a href="#search" class="mobile-link">🔍 Search</a>
+        <a href="#notifications" class="mobile-link">🔔 Notifications</a>
+      </div>
+      <div class="mobile-menu-footer">
+        <a href="#settings" class="mobile-link">⚙️ Settings</a>
+        <div class="mobile-footer-text">StreamArena v2.0 • © 2024</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-background" id="heroBackground"></div>
+    <div class="hero-content container">
+      <div class="hero-main">
+        <div class="hero-badges">
+          <span class="badge live-badge" id="heroStatus">LIVE</span>
+          <span class="badge game-badge" id="heroGame">League of Legends</span>
+        </div>
+        <h1 class="hero-title" id="heroTitle">World Championship Finals</h1>
+        <div class="hero-teams">
+          <div class="team">
+            <span class="team-emoji">🏆</span>
+            <span class="team-name" id="team1">SKT T1</span>
+          </div>
+          <span class="vs">VS</span>
+          <div class="team">
+            <span class="team-emoji">⚡</span>
+            <span class="team-name" id="team2">G2 Esports</span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <span>👁️ <span id="heroViewers">125.7K</span> viewers</span>
+          <span>⏱️ <span id="heroTime">Best of 5</span></span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary">▶ Watch Now</button>
+          <button class="btn btn-outline">👥 Follow Teams</button>
+        </div>
+      </div>
+      <div class="hero-sidebar">
+        <h3>Featured Streams</h3>
+        <div class="featured-streams" id="featuredStreams"></div>
+      </div>
+    </div>
+    <div class="hero-indicators" id="heroIndicators"></div>
+  </section>
+
+  <!-- Live Streams -->
+  <section class="section live-streams" id="live">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Live Tournaments</h2>
+          <p class="section-subtitle">Watch the best esports action happening right now</p>
+        </div>
+        <button class="btn btn-outline desktop-only">🎮 View All</button>
+      </div>
+      <div class="streams-grid" id="streamsGrid"></div>
+      <div class="mobile-only text-center mt-8">
+        <button class="btn btn-outline">🎮 View All Live Streams</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teams Showcase -->
+  <section class="section teams-section" id="teams">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Top Esports Teams</h2>
+        <p class="section-subtitle">Follow the world's most dominant esports organizations</p>
+      </div>
+      <div class="teams-grid" id="teamsGrid"></div>
+      <div class="text-center mt-8">
+        <button class="btn btn-outline">🏆 View All Teams</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Tournaments -->
+  <section class="section tournaments-section" id="tournaments">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Upcoming Tournaments</h2>
+        <p class="section-subtitle">Don't miss the biggest esports events coming soon</p>
+      </div>
+      <div class="featured-tournament" id="featuredTournament"></div>
+      <div class="tournaments-grid" id="tournamentsGrid"></div>
+      <div class="text-center mt-8">
+        <button class="btn btn-outline">📅 View Full Tournament Calendar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Highlights -->
+  <section class="section news-section" id="news">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Latest News & Highlights</h2>
+        <p class="section-subtitle">Stay updated with breaking esports news and incredible plays</p>
+      </div>
+      <div class="news-layout">
+        <div class="news-main">
+          <div class="news-header">
+            <h3>Breaking News</h3>
+            <button class="btn btn-outline btn-sm">📰 View All</button>
+          </div>
+          <div class="news-articles" id="newsArticles"></div>
+        </div>
+        <div class="news-sidebar">
+          <div class="news-header">
+            <h3>Top Highlights</h3>
+            <button class="btn btn-outline btn-sm">View All</button>
+          </div>
+          <div class="highlights-list" id="highlightsList"></div>
+          <div class="trending-topics">
+            <h4>Trending Topics</h4>
+            <div class="topics-tags">
+              <span class="tag">#WorldChampionship</span>
+              <span class="tag">#MetaUpdate</span>
+              <span class="tag">#RosterChanges</span>
+              <span class="tag">#TournamentFormat</span>
+              <span class="tag">#PrizePool</span>
+              <span class="tag">#NewGameMode</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <span class="logo-text">StreamArena</span>
+          </div>
+          <p>The ultimate destination for esports streaming, news, and community.</p>
+          <div class="newsletter">
+            <h4>Stay Updated</h4>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Enter your email" class="newsletter-input">
+              <button class="btn btn-primary btn-sm">📧</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h3>▶ Platform</h3>
+            <ul>
+              <li><a href="#live">Live Streams</a></li>
+              <li><a href="#teams">Teams</a></li>
+              <li><a href="#tournaments">Tournaments</a></li>
+              <li><a href="#news">News</a></li>
+              <li><a href="#schedule">Schedule</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>🏆 Games</h3>
+            <ul>
+              <li><a href="#lol">League of Legends</a></li>
+              <li><a href="#csgo">CS:GO</a></li>
+              <li><a href="#valorant">Valorant</a></li>
+              <li><a href="#dota2">Dota 2</a></li>
+              <li><a href="#overwatch">Overwatch 2</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>👥 Community</h3>
+            <ul>
+              <li><a href="#discord">Discord Server</a></li>
+              <li><a href="#forums">Forums</a></li>
+              <li><a href="#leaderboards">Leaderboards</a></li>
+              <li><a href="#fantasy">Fantasy League</a></li>
+              <li><a href="#predictions">Predictions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>📰 Support</h3>
+            <ul>
+              <li><a href="#help">Help Center</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="#bugs">Bug Reports</a></li>
+              <li><a href="#feedback">Feedback</a></li>
+              <li><a href="#api">API Docs</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-social">
+        <div>
+          <h4>Follow StreamArena</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">🐦 Twitter <span class="badge">245K</span></a>
+            <a href="#" class="social-link">📺 YouTube <span class="badge">892K</span></a>
+            <a href="#" class="social-link">📷 Instagram <span class="badge">123K</span></a>
+            <a href="#" class="social-link">💬 Discord <span class="badge">78K</span></a>
+          </div>
+        </div>
+        <div class="footer-stats">
+          <div class="stat">
+            <div class="stat-value">142</div>
+            <div class="stat-label">Live Streams</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">1.2M</div>
+            <div class="stat-label">Active Viewers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">24</div>
+            <div class="stat-label">Ongoing Tournaments</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          <span>© 2024 StreamArena. All rights reserved.</span>
+          <div class="footer-legal">
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#cookies">Cookie Policy</a>
+          </div>
+        </div>
+        <div>
+          <span>Powered by</span>
+          <span class="badge">StreamTech™</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="data.js"></script>
+</body>
+</html>
+
